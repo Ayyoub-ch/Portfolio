@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets Mobile – Ayyoub Chetouani</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <a href="https://github.com/Ayyoub-ch" target="_blank" rel="noopener" title="Mon GitHub" aria-label="Mon profil GitHub">
+                <img src="images/photo.jpg" alt="Ayyoub Chetouani" class="brand-mark">
+            </a>
+            <a href="index.html">Ayyoub Chetouani</a>
+        </div>
+        <nav class="site-nav">
+            <a href="data_project.html">Data</a>
+            <a href="web_project.html">Web</a>
+            <a href="software_project.html">Software</a>
+            <a href="mobile_project.html" class="active">Mobile</a>
+            <a href="https://www.linkedin.com/in/ayyoub-chetouani-28098a287/" target="_blank" rel="noopener" class="nav-icon" title="LinkedIn" aria-label="Mon profil LinkedIn"><svg class="ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.249-.129.597-.129.946v5.441h-3.554s.05-8.826 0-9.749h3.554v1.381c.43-.664 1.202-1.609 2.923-1.609 2.136 0 3.74 1.393 3.74 4.385v5.592zM5.337 8.855c-1.144 0-1.893-.762-1.893-1.714 0-.956.749-1.715 1.84-1.715 1.091 0 1.892.759 1.916 1.715 0 .952-.825 1.714-1.863 1.714zm1.581 11.597H3.635V9.558h3.283v10.894zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+            <div class="cv-menu">
+                <button type="button" class="nav-cv" aria-haspopup="true" aria-expanded="false">CV<svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div class="cv-list" role="menu">
+                    <a href="PDF/cv/CV%20Ayyoub%20Chetouani%20Data%20Engineer.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Data Engineer</span></a>
+                    <a href="PDF/cv/CV_Ayyoub_Chetouani_Dev_Web.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Dev Web</span></a>
+                    <a href="PDF/cv/CV_Ayyoub_Chetouani_Dev_Logiciel.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Software Engineer</span></a>
+                    <a href="PDF/cv/CV_Ayyoub_Chetouani_Dev_Mobile.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Dev Android</span></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page">
+        <a href="index.html" class="back-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Accueil</a>
+
+        <section class="page-head">
+            <p class="eyebrow">1 projet</p>
+            <h1>Projets Mobile</h1>
+            <p class="lead">Applications mobiles multiplateformes.</p>
+        </section>
+
+        <section class="projects" data-count="1">
+            <button type="button" class="card" onclick="openProject('gestion-sejour-mobile')">
+                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v6"/><path d="M9 11h6"/></svg></span>
+                <span class="card-title">Gestion Séjour Mobile</span>
+                <span class="card-desc">Version mobile de la gestion des séjours patients, avec les mêmes fonctionnalités que la version web.</span>
+                <span class="tags"><span class="tag">React Native</span><span class="tag">Node.js</span><span class="tag">MySQL</span></span>
+                <span class="card-footer">Voir le projet<span class="arrow">→</span></span>
+            </button>
+        </section>
+    </main>
+
+    <div id="modal-gestion-sejour-mobile" class="modal" role="dialog" aria-modal="true" aria-labelledby="title-gestion-sejour-mobile">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v6"/><path d="M9 11h6"/></svg></span>
+                <div class="modal-title" id="title-gestion-sejour-mobile">Gestion Séjour Mobile</div>
+                <button type="button" class="close-btn" onclick="closeModal('gestion-sejour-mobile')" aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            </div>
+            <div class="modal-body">
+                <h2>Un système de Gestion de Séjour d'un Hôpital (Version Mobile)</h2>
+                <p>Contexte: Projet d'Atelier Professionnel fait en 2e Année de BTS SIO, autour d'un hôpital souhaitant une application afin de gérer les séjours des patients</p>
+                <p>But: Développer une application de gestion des séjours pour suivre l'hospitalisation des patients (intervention, examen, ambulatoire, lit et chambre)</p>
+                <p>Technologies utilisées: React Native (Framework) ,Node.js (Serveur)</p>
+                <p>Base de données: MySQL</p>
+                <p>Projet: Projet_Gestion_Patient_Mobile</p>
+                <p>Application complète de gestion des séjours des patients en milieu hospitalier, optimisée pour les appareils mobiles.</p>
+                <p><strong>Version actuelle :</strong> Cette version est encore en test et comprend les mêmes fonctionnalités que la version web en Symfony, avec une adaptation pour l'utilisation mobile.</p>
+                <p><strong>Fonctionnalités principales :</strong></p>
+                <p><strong>Gestion des séjours selon le rôle :</strong></p>
+                <p>• Personnel Administratif: Ajouter un nouveau patient, modifier des patients existants</p>
+                <p>• Personnel Administratif: Gérer les séjours des patients (avec gestion des rôles en version Administration)</p>
+                <p>• Infirmier: Prendre en compte l'arrivée et la sortie d'un patient dans un service</p>
+                <p>• Infirmier: Consulter les séjours à une date donnée</p>
+                <p>• Infirmier: Consulter les séjours commençant à une date donnée</p>
+                <p>• Infirmier: Consulter les séjours à venir</p>
+                <p><strong>Version du projet :</strong></p>
+                <p>• Une version en test mais avec les mêmes fonctionnalités que la version web et en état de fonctionnement correct.</p>
+                <p><strong>Fonctionnalité complémentaire :</strong></p>
+                <p>• Possibilité de se connecter avec un identifiant et un mot de passe</p>
+                <p>• Interface responsive pour utilisation sur appareils mobiles</p>
+                <a href="https://github.com/Ayyoub-ch/Projet-React-Native-Hosto.git" target="_blank" class="github-btn">Voir le projet sur GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">© 2026 Ayyoub Chetouani</footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

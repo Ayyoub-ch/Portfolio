@@ -3,581 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Ayyoub Chetouani</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Cantarell', 'Segoe UI', sans-serif;
-            background: url('https://cdn.wallpapersafari.com/7/7/kvjGiX.jpg') center / cover no-repeat fixed, #000;
-            color: #e0e0e0;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        /* Barre supérieure */
-        .top-bar {
-            background: #0f0f23;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 10px;
-            border-bottom: 1px solid #2a2a3e;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .top-bar-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .activities {
-            padding: 4px 12px;
-            cursor: pointer;
-            font-size: 13px;
-            border-radius: 3px;
-            transition: background 0.2s;
-        }
-
-        .activities:hover {
-            background: #1a1a35;
-        }
-
-        .clock {
-            font-size: 12px;
-            color: #b0b0b0;
-        }
-
-        .top-bar-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .system-icon {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-            opacity: 0.8;
-            transition: opacity 0.2s;
-        }
-
-        .system-icon:hover {
-            opacity: 1;
-        }
-
-        /* Bureau */
-        .desktop {
-            padding: 40px;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, 120px);
-            gap: 30px;
-            height: calc(100vh - 32px);
-            align-content: start;
-        }
-
-        /* Icône de fichier */
-        .file-icon {
-            width: 120px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            padding: 12px;
-            border-radius: 8px;
-            transition: all 0.2s;
-            background: transparent;
-            border: none;
-            font-family: inherit;
-            color: inherit;
-        }
-
-        .file-icon:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .file-icon:active {
-            transform: translateY(0);
-        }
-
-        .icon-image {
-            width: 64px;
-            height: 64px;
-            margin-bottom: 8px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-
-        .file-icon:nth-child(2) .icon-image {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
-
-        .file-icon:nth-child(3) .icon-image {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-
-        .file-icon:nth-child(4) .icon-image {
-            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-        }
-
-        .file-icon:nth-child(6) .icon-image {
-            background: linear-gradient(135deg, #dda0dd 0%, #ba55d3 100%);
-        }
-
-        .file-icon:nth-child(7) .icon-image {
-            background: linear-gradient(135deg, #ff8c00 0%, #ffffff 100%);
-        }
-
-        .file-name {
-            font-size: 13px;
-            text-align: center;
-            color: #ffffff;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-            word-wrap: break-word;
-            max-width: 100%;
-        }
-
-        /* Modal pour les pages */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 1000;
-            animation: fadeIn 0.2s;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .modal-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: #1e1e2e;
-            border-radius: 12px;
-            width: 80%;
-            max-width: 800px;
-            max-height: 80vh;
-            overflow: auto;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-            border: 1px solid #2a2a3e;
-        }
-
-        .modal-header {
-            background: #0f0f23;
-            padding: 15px 20px;
-            border-bottom: 1px solid #2a2a3e;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-radius: 12px 12px 0 0;
-        }
-
-        .modal-title {
-            font-size: 16px;
-            font-weight: 600;
-        }
-
-        .close-btn {
-            background: #ff5f56;
-            border: none;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .close-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .modal-body {
-            padding: 30px;
-            color: #d0d0d0;
-            line-height: 1.6;
-        }
-
-        .modal-body h2 {
-            color: #ffffff;
-            margin-bottom: 15px;
-        }
-
-        .modal-body p {
-            margin-bottom: 12px;
-        }
-
-        /* Bouton GitHub */
-        .github-btn {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 8px 16px;
-            background-color: #24292e;
-            color: #ffffff;
-            text-decoration: none;
-            border-radius: 4px;
-            font-size: 14px;
-            transition: background 0.2s;
-        }
-
-        .github-btn:hover {
-            background-color: #444c56;
-        }
-    </style>
+    <title>Ayyoub Chetouani – Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Barre supérieure -->
-    <div class="top-bar">
-        <div class="top-bar-left">
-            <div class="activities">Activités</div>
-            <div class="clock" id="clock"></div>
+    <header class="site-header">
+        <div class="brand">
+            <a href="https://github.com/Ayyoub-ch" target="_blank" rel="noopener" title="Mon GitHub" aria-label="Mon profil GitHub">
+                <img src="images/photo.jpg" alt="Ayyoub Chetouani" class="brand-mark">
+            </a>
+            <a href="index.html">Ayyoub Chetouani</a>
         </div>
-        <div class="top-bar-right">
-            <svg class="system-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            </svg>
-            <svg class="system-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="5"/>
-                <line x1="12" y1="1" x2="12" y2="3"/>
-                <line x1="12" y1="21" x2="12" y2="23"/>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            </svg>
-        </div>
-    </div>
-
-    <!-- Bureau -->
-    <div class="desktop">
-        <button type="button" class="file-icon" onclick="openProject('biblio')">
-            <span class="icon-image">📚</span>
-            <span class="file-name">Projet Biblio</span>
-        </button>
-        
-        <button type="button" class="file-icon" onclick="openProject('matrice')">
-            <span class="icon-image">📊</span>
-            <span class="file-name">Projet Matrice de Compétences</span>
-        </button>
-        
-        <button type="button" class="file-icon" onclick="openProject('rugby')">
-            <span class="icon-image">🏉</span>
-            <span class="file-name">Projet Site Rugby</span>
-        </button>
-
-        <button type="button" class="file-icon" onclick="openProject('gestion-sejour')">
-            <span class="icon-image">🏥</span>
-            <span class="file-name">Projet Gestion Séjour</span>
-        </button>
-
-        <button type="button" class="file-icon" onclick="openProject('reservation-vehicule')">
-            <span class="icon-image">🚗</span>
-            <span class="file-name">Projet Réservation de Véhicule</span>
-        </button>
-
-        <button type="button" class="file-icon" onclick="openProject('gestion-sejour-mobile')">
-            <span class="icon-image">📱</span>
-            <span class="file-name">Projet Gestion Séjour Mobile</span>
-        </button>
-
-        <button type="button" class="file-icon" onclick="openProject('open-data')">
-            <span class="icon-image">📈</span>
-            <span class="file-name">Projet Open Data</span>
-        </button>
-
-        <a href="https://www.linkedin.com/in/ayyoub-chetouani-28098a287/" target="_blank" class="file-icon" style="text-decoration: none;">
-            <div class="icon-image" style="background: linear-gradient(135deg, #0a66c2 0%, #005885 100%); padding: 0;">
-                <svg viewBox="0 0 24 24" style="width: 100%; height: 100%; fill: white; padding: 8px;">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.249-.129.597-.129.946v5.441h-3.554s.05-8.826 0-9.749h3.554v1.381c.43-.664 1.202-1.609 2.923-1.609 2.136 0 3.74 1.393 3.74 4.385v5.592zM5.337 8.855c-1.144 0-1.893-.762-1.893-1.714 0-.956.749-1.715 1.84-1.715 1.091 0 1.892.759 1.916 1.715 0 .952-.825 1.714-1.863 1.714zm1.581 11.597H3.635V9.558h3.283v10.894zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
-                </svg>
+        <nav class="site-nav">
+            <a href="data_project.html">Data</a>
+            <a href="web_project.html">Web</a>
+            <a href="software_project.html">Software</a>
+            <a href="mobile_project.html">Mobile</a>
+            <a href="https://www.linkedin.com/in/ayyoub-chetouani-28098a287/" target="_blank" rel="noopener" class="nav-icon" title="LinkedIn" aria-label="Mon profil LinkedIn"><svg class="ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.249-.129.597-.129.946v5.441h-3.554s.05-8.826 0-9.749h3.554v1.381c.43-.664 1.202-1.609 2.923-1.609 2.136 0 3.74 1.393 3.74 4.385v5.592zM5.337 8.855c-1.144 0-1.893-.762-1.893-1.714 0-.956.749-1.715 1.84-1.715 1.091 0 1.892.759 1.916 1.715 0 .952-.825 1.714-1.863 1.714zm1.581 11.597H3.635V9.558h3.283v10.894zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+            <div class="cv-menu">
+                <button type="button" class="nav-cv" aria-haspopup="true" aria-expanded="false">CV<svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div class="cv-list" role="menu">
+                    <a href="PDF/cv/CV%20Ayyoub%20Chetouani%20Data%20Engineer.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Data Engineer</span></a>
+                    <a href="PDF/cv/CV_Ayyoub_Chetouani_Dev_Web.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Dev Web</span></a>
+                    <a href="PDF/cv/CV_Ayyoub_Chetouani_Dev_Logiciel.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Software Engineer</span></a>
+                    <a href="PDF/cv/CV_Ayyoub_Chetouani_Dev_Mobile.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Dev Android</span></a>
+                </div>
             </div>
-            <div class="file-name">Profil LinkedIn</div>
-        </a>
+        </nav>
+    </header>
 
-        <a href="PDF/chetouani-veille.pdf" target="_blank" class="file-icon" style="text-decoration: none;">
-            <div class="icon-image" style="background: linear-gradient(135deg, #0a66c2 0%, #005885 100%); padding: 0;">
-                <img src="images/logo_veille.png" alt="Logo Veille Technologique" style="width: 100%; height: 100%; object-fit: contain; padding: 0;" />
+    <main class="page">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Portfolio</p>
+                <h1>Ayyoub <span>Chetouani</span></h1>
+                <p class="lead">Développeur en formation. Applications web, mobiles, logicielles et projets data, réalisés en atelier professionnel et en entreprise.</p>
             </div>
-            <div class="file-name">Veille Technologique</div>
-        </a>
-
-        <a href="PDF/chetouani-competences.pdf" target="_blank" class="file-icon" style="text-decoration: none;">
-            <div class="icon-image" style="background: linear-gradient(135deg, #3b3e41 0%, #95b6c7 100%); padding: 0;">
-                <img src="images/logo_competence.png" alt="Logo Compétences" style="width: 100%; height: 100%; object-fit: contain; padding: 0;" />
+            <div class="hero-actions">
+                <a href="https://www.linkedin.com/in/ayyoub-chetouani-28098a287/" target="_blank" rel="noopener" class="btn btn-ghost"><svg class="ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.249-.129.597-.129.946v5.441h-3.554s.05-8.826 0-9.749h3.554v1.381c.43-.664 1.202-1.609 2.923-1.609 2.136 0 3.74 1.393 3.74 4.385v5.592zM5.337 8.855c-1.144 0-1.893-.762-1.893-1.714 0-.956.749-1.715 1.84-1.715 1.091 0 1.892.759 1.916 1.715 0 .952-.825 1.714-1.863 1.714zm1.581 11.597H3.635V9.558h3.283v10.894zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>LinkedIn</a>
+                <div class="cv-menu">
+                    <button type="button" class="btn btn-primary" aria-haspopup="true" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>Voir mon CV<svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="cv-list" role="menu">
+                        <a href="PDF/cv/CV%20Ayyoub%20Chetouani%20Data%20Engineer.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Data Engineer</span></a>
+                        <a href="PDF/cv/CV_Ayyoub_Chetouani_Dev_Web.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Dev Web</span></a>
+                        <a href="PDF/cv/CV_Ayyoub_Chetouani_Dev_Logiciel.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Software Engineer</span></a>
+                        <a href="PDF/cv/CV_Ayyoub_Chetouani_Dev_Mobile.pdf" target="_blank" rel="noopener" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>CV Dev Android</span></a>
+                    </div>
+                </div>
             </div>
-            <div class="file-name">Tableau de Compétences</div>
-        </a>
+        </section>
 
-        <a href="PDF/Cv.pdf" target="_blank" class="file-icon" style="text-decoration: none;">
-            <div class="icon-image" style="background: linear-gradient(135deg, #3b3e41 0%, #95b6c7 100%); padding: 0;">
-                <img src="images/cv_icon.png" alt="CV" style="width: 100%; height: 100%; object-fit: contain; padding: 0;" />
-            </div>
-            <div class="file-name">CV</div>
-        </a>
+        <section class="categories" aria-label="Catégories de projets">
+            <a href="data_project.html" class="card">
+                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16V5"/></svg></span>
+                <span class="card-title">Data</span>
+                <span class="card-desc">Matrice de Compétences · Open Data</span>
+                <span class="card-footer">2 projets<span class="arrow">→</span></span>
+            </a>
+            <a href="web_project.html" class="card">
+                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></svg></span>
+                <span class="card-title">Web</span>
+                <span class="card-desc">Biblio · Site Rugby · Gestion Séjour</span>
+                <span class="card-footer">3 projets<span class="arrow">→</span></span>
+            </a>
+            <a href="software_project.html" class="card">
+                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m9.5 8.5-2 2 2 2"/><path d="m14.5 8.5 2 2-2 2"/></svg></span>
+                <span class="card-title">Software</span>
+                <span class="card-desc">Réservation de Véhicule</span>
+                <span class="card-footer">1 projet<span class="arrow">→</span></span>
+            </a>
+            <a href="mobile_project.html" class="card">
+                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+                <span class="card-title">Mobile</span>
+                <span class="card-desc">Gestion Séjour Mobile</span>
+                <span class="card-footer">1 projet<span class="arrow">→</span></span>
+            </a>
+        </section>
+    </main>
 
-    </div>
+    <footer class="site-footer">© 2026 Ayyoub Chetouani</footer>
 
-    <!-- Modals -->
-    <div id="modal-biblio" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">📚 Projet Biblio</div>
-                <button type="button" class="close-btn" onclick="closeModal('biblio')"></button>
-            </div>
-            <div class="modal-body">
-                <h2>Système de Gestion de Bibliothèque</h2>
-                <p>Contexte: Réalisation lors d'un Atelier Professionnel lors de la Première Année de BTS SIO en mai 2025</p>
-                <p>But: Créer un système de gestion complet pour une bibliothèque moderne</p>
-                <p>Technologies utilisées: Symfony (PHP), HTML, CSS, JavaScript</p>
-                <p>Base de données: Postgres</p>
-                <p>Application complète pour la gestion d'une bibliothèque moderne.</p>
-                <p><strong>Fonctionnalités principales :</strong></p>
-                <p>• Catalogage et recherche de livres</p>
-                <p>• Gestion des emprunts et retours</p>
-                <p>• Système de réservation</p>
-                <p>• Profils utilisateurs et historique</p>
-                <p>• Statistiques et rapports</p>
-                <a href="https://github.com/arayan48/AppliBibliotheque.git" target="_blank" class="github-btn">Voir le projet sur GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-matrice" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">📊 Projet Matrice de Compétences</div>
-                <button type="button" class="close-btn" onclick="closeModal('matrice')"></button>
-            </div>
-            <div class="modal-body">
-                <h2>Outil de Gestion des Compétences</h2>
-                <p>Contexte: Réalisation professionnelle dans le cadre d'un stage à Logical Conseils entre le 19 mai et le 27 juin 2025</p>
-                <p>But: Créer un système de récolte et de suivi des compétences afin d'aider les pôles de Recrutement et Ressources Humaines de l'entreprise</p>
-                <p>Technologies utilisées: Flask (Python), HTML, CSS</p>
-                <p>Base de données: MYSQL</p>
-                <p>Plateforme d'évaluation et de suivi des compétences des consultants de Logical Conseils.</p>
-                <p><strong>Fonctionnalités principales :</strong></p>
-                <p>• Création de matrices personnalisées</p>
-                <p>• Évaluation multi-niveaux des compétences</p>
-                <p>• Visualisation graphique des résultats</p>
-                <p>• Plans de développement individuels</p>
-                <p>• Export et reporting avancés</p>
-                <a href="https://github.com/Ayyoub-ch/Projet_Matrices_Competences.git" target="_blank" class="github-btn">Voir le projet sur GitHub</a>
-                <a href="PDF/Rapport%20de%20Stage%202025.pdf" target="_blank" class="github-btn">Voir le rapport de stage</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-rugby" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">🏉 Projet Site Rugby</div>
-                <button type="button" class="close-btn" onclick="closeModal('rugby')"></button>
-            </div>
-            <div class="modal-body">
-                <h2>Site Web Association</h2>
-                <p>Contexte: Réalisation lors d'un Atelier Professionnel lors du début de la Première Année de BTS SIO</p>
-                <p>But: Créer un tout premier site web vitrine</p>
-                <p>Technologies utilisées: PHP, HTML, CSS</p>
-                <p>Plateforme complète pour un club de rugby amateur ou professionnel.</p>
-                <p><strong>Fonctionnalités principales :</strong></p>
-                <p>• Présentation de l'Association Solidarité Fraternité "Tous Pour Le Rugby"</p>
-                <p>• Actualités de l'Association</p>
-                <p>• Galerie photos </p>
-                <p>• Système de billetterie en ligne</p>
-                <p>• Espace membres et boutique</p>   
-                <a href="https://github.com/Ayyoub-ch/Solidarite-Fraternite-Tous-Pour-Le-Rugby.git" target="_blank" class="github-btn">Voir le projet sur GitHub</a>
-                <a href="https://solidarite-fraternite-rugby.infinityfreeapp.com" target="_blank" class="github-btn">Voir le site</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-gestion-sejour" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">🏥 Projet Gestion Séjour</div>
-                <button type="button" class="close-btn" onclick="closeModal('gestion-sejour')"></button>
-            </div>
-            <div class="modal-body">
-                <h2>Un système de Gestion de Séjour d'un Hopital</h2>
-                <p>Contexte: Projet d'Atelier Professionnel fait en 2e Année de BTS SIO, autour d'un hôpital souhaitant une application afin de gérer les séjours des patients</p>
-                <p>But: Développer une application de gestion des séjours pour suivre l'hospitalisation des patients (intervention, examen, ambulatoire, lit et chambre)</p>
-                <p>Technologies utilisées: Symfony (Framework), PHP, HTML, CSS</p>
-                <p>Base de données: Postgres</p>
-                <p>Projet: Projet_Gestion_Patient</p>
-                <p>Application complète de gestion des séjours des patients en milieu hospitalier.</p>
-                <p><strong>Fonctionnalités principales :</strong></p>
-                <p><strong>Gestion des séjours selon le rôle :</strong></p>
-                <p>• Personnel Administratif: Ajouter un nouveau patient, modifier des patients existants</p>
-                <p>• Personnel Administratif: Gérer les séjours des patients</p>
-                <p>• Infirmier: Prendre en compte l'arrivée et la sortie d'un patient dans un service</p>
-                <p>• Infirmier: Consulter les séjours à une date donnée</p>
-                <p>• Infirmier: Consulter les séjours commençant à une date donnée</p>
-                <p>• Infirmier: Consulter les séjours à venir</p>
-                <p><strong>Versions du projet :</strong></p>
-                <p>• Une version faite lors du travail de groupe qui est incomplète et non fonctionnelle</p>
-                <p>• Une version faite seul après la deadline du travail et qui est complète</p>
-                <p>Ce dépôt correspond à la version faite seul.</p>
-                <p><strong>Fonctionnalité complémentaire :</strong></p>
-                <p>• Possibilité de se connecter avec un identifiant et un mot de passe</p>
-                <a href="https://github.com/Ayyoub-ch/Projet_Gestion_Patient.git" target="_blank" class="github-btn">Voir le projet sur GitHub</a>
-            </div>
-        </div>
-    </div>
-
-
-    <div id="modal-reservation-vehicule" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">🚗 Projet Réservation de Véhicule</div>
-                <button type="button" class="close-btn" onclick="closeModal('reservation-vehicule')"></button>
-            </div>
-            <div class="modal-body">
-                <h2>Un système de Réservation de Véhicules d'un Hôpital</h2>
-                <p>Contexte: Projet d'Atelier Professionnel réalisé en 2e année de BTS SIO, autour d'un hôpital souhaitant une application afin de gérer la réservation de ses véhicules par les différents services.</p>
-                <p>But: Développer une application permettant aux employés de faire des demandes de réservation de véhicules et aux gestionnaires de gérer ces demandes en fonction des disponibilités.</p>
-                <p>Technologies utilisées: Java (Application console)</p>
-                <p>Base de données: Postgres</p>
-                <p>Projet: Projet_Reservation_Vehicule_Hopital</p>
-                <p>Application de gestion des réservations de véhicules utilisée par les services d'un hôpital.</p>
-
-                <p><strong>Fonctionnalités principales :</strong></p>
-                <p><strong>Gestion des réservations selon le rôle :</strong></p>
-                <p>• Employé: Faire une demande de réservation en précisant la date, le type de véhicule et la durée</p>
-                <p>• Employé: Consulter ses demandes de réservation passées et à venir</p>
-                <p>• Gestionnaire: Consulter l'ensemble des demandes de réservation</p>
-                <p>• Gestionnaire: Valider ou refuser une demande en fonction de la disponibilité des véhicules</p>
-                <p>• Gestionnaire: Affecter un véhicule correspondant au type demandé</p>
-                <p>• Gestionnaire: Modifier une réservation en cas de besoin (urgence par exemple)</p>
-
-                <p><strong>États possibles d'une réservation :</strong></p>
-                <p>• Demandée</p>
-                <p>• Validée</p>
-                <p>• Modifiée</p>
-                <p>• Annulée par le demandeur</p>
-                <p>• Annulée par le gestionnaire</p>
-                <p>• Terminée</p>
-
-                <p><strong>Versions du projet :</strong></p>
-                <p>• Version 1.0 : Première version fonctionnelle</p>
-                <p>• Version 1.1 : Améliorations et corrections</p>
-
-                <a href="https://github.com/Ayyoub-ch/Projet_Reservation_Vehicule_Hopital.git" target="_blank" class="github-btn">Voir le projet sur GitHub</a>
-            </div>
-        </div>
-    </div>
-    </div>
-
-    <div id="modal-gestion-sejour-mobile" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">📱 Projet Gestion Séjour Mobile</div>
-                <button type="button" class="close-btn" onclick="closeModal('gestion-sejour-mobile')"></button>
-            </div>
-            <div class="modal-body">
-                <h2>Un système de Gestion de Séjour d'un Hôpital (Version Mobile)</h2>
-                <p>Contexte: Projet d'Atelier Professionnel fait en 2e Année de BTS SIO, autour d'un hôpital souhaitant une application afin de gérer les séjours des patients</p>
-                <p>But: Développer une application de gestion des séjours pour suivre l'hospitalisation des patients (intervention, examen, ambulatoire, lit et chambre)</p>
-                <p>Technologies utilisées: React Native (Framework) ,Node.js (Serveur)</p>
-                <p>Base de données: MySQL</p>
-                <p>Projet: Projet_Gestion_Patient_Mobile</p>
-                <p>Application complète de gestion des séjours des patients en milieu hospitalier, optimisée pour les appareils mobiles.</p>
-                <p><strong>Version actuelle :</strong> Cette version est encore en test et comprend les mêmes fonctionnalités que la version web en Symfony, avec une adaptation pour l'utilisation mobile.</p>
-                <p><strong>Fonctionnalités principales :</strong></p>
-                <p><strong>Gestion des séjours selon le rôle :</strong></p>
-                <p>• Personnel Administratif: Ajouter un nouveau patient, modifier des patients existants</p>
-                <p>• Personnel Administratif: Gérer les séjours des patients (avec gestion des rôles en version Administration)</p>
-                <p>• Infirmier: Prendre en compte l'arrivée et la sortie d'un patient dans un service</p>
-                <p>• Infirmier: Consulter les séjours à une date donnée</p>
-                <p>• Infirmier: Consulter les séjours commençant à une date donnée</p>
-                <p>• Infirmier: Consulter les séjours à venir</p>
-                <p><strong>Version du projet :</strong></p>
-                <p>• Une version en test mais avec les mêmes fonctionnalités que la version web et en état de fonctionnement correct.</p>
-                <p><strong>Fonctionnalité complémentaire :</strong></p>
-                <p>• Possibilité de se connecter avec un identifiant et un mot de passe</p>
-                <p>• Interface responsive pour utilisation sur appareils mobiles</p>
-                <a href="https://github.com/Ayyoub-ch/Projet-React-Native-Hosto.git" target="_blank" class="github-btn">Voir le projet sur GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-open-data" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">📈 Projet Open Data</div>
-                <button type="button" class="close-btn" onclick="closeModal('open-data')"></button>
-            </div>
-            <div class="modal-body">
-                <h2>Plateforme d'Analyse de Données Ouvertes</h2>
-                <p>Contexte: Réalisation professionnelle dans le cadre d'un 2ème stage à Logical Conseils entre le 5 janvier et le 20 février 2026</p>
-                <p>But: Contribuer à la création d'une plateforme d'analyse de données ouvertes via une API qui regroupe en son sein un ensemble d'API et une interface utilisateur intuitive</p>
-                <p>Technologies utilisées: Fast API (Python), Streamlit (Python), CSS, Google Cloud Platform</p>
-                <p>Stockage: Google Cloud Storage (Buckets)</p>
-                <p><strong>Fonctionnalités principales :</strong></p>
-                <p>• Possibilité de consulter les données ouvertes via une API</p>
-                <p>• Consulter en fonction de critères spécifiques (période, date, etc ..)</p>
-                <p>• Exporter les données en JSON</p>
-                <a href="PDF/Rapport de Stage 2026.pdf" target="_blank" class="github-btn">Voir le rapport de Stage</a>
-            </div>
-        </div>
-    </div>
-
-
-
-
-    <script>
-        // Horloge
-        function updateClock() {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('clock').textContent = `${hours}:${minutes}`;
-        }
-        updateClock();
-        setInterval(updateClock, 1000);
-
-        // Gestion des modals
-        function openProject(project) {
-            document.getElementById(`modal-${project}`).style.display = 'block';
-        }
-
-        function closeModal(project) {
-            document.getElementById(`modal-${project}`).style.display = 'none';
-        }
-
-        // Fermer en cliquant en dehors du contenu de la modale
-        document.querySelectorAll('.modal').forEach((modal) => {
-            modal.addEventListener('click', (event) => {
-                if (event.target === modal) {
-                    modal.style.display = 'none';
-                }
-            });
-        });
-
-        // Fermer avec Escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.modal').forEach(modal => {
-                    modal.style.display = 'none';
-                });
-            }
-        });
-    </script>
-                
+    <script src="js/main.js"></script>
 </body>
 </html>
