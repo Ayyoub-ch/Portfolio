@@ -39,12 +39,12 @@
         <a href="index.html" class="back-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Accueil</a>
 
         <section class="page-head">
-            <p class="eyebrow">2 projets</p>
+            <p class="eyebrow">3 projets</p>
             <h1>Projets Data</h1>
             <p class="lead">Projets autour de la collecte, de l'exposition et de l'analyse de données.</p>
         </section>
 
-        <section class="projects" data-count="2">
+        <section class="projects" data-count="3">
             <button type="button" class="card" onclick="openProject('matrice')">
                 <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
                 <span class="card-title">Matrice de Compétences</span>
@@ -57,6 +57,13 @@
                 <span class="card-title">Open Data</span>
                 <span class="card-desc">Plateforme d'analyse de données ouvertes via une API, réalisée en stage chez Logical Conseils.</span>
                 <span class="tags"><span class="tag">FastAPI</span><span class="tag">Streamlit</span><span class="tag">GCP</span></span>
+                <span class="card-footer">Voir le projet<span class="arrow">→</span></span>
+            </button>
+            <button type="button" class="card" onclick="openProject('sportsphere')">
+                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="0.9"/><circle cx="18" cy="13.5" r="0.9"/></svg></span>
+                <span class="card-title">Projet ESGI 3 · SportSphere</span>
+                <span class="card-desc">Plateforme qui centralise et expose des données sportives via une API, avec collecte automatisée.</span>
+                <span class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span><span class="tag">Docker</span></span>
                 <span class="card-footer">Voir le projet<span class="arrow">→</span></span>
             </button>
         </section>
@@ -106,6 +113,38 @@
                 <p>• Consulter en fonction de critères spécifiques (période, date, etc ..)</p>
                 <p>• Exporter les données en JSON</p>
                 <a href="PDF/Rapport de Stage 2026.pdf" target="_blank" class="github-btn">Voir le rapport de Stage</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-sportsphere" class="modal" role="dialog" aria-modal="true" aria-labelledby="title-sportsphere">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="0.9"/><circle cx="18" cy="13.5" r="0.9"/></svg></span>
+                <div class="modal-title" id="title-sportsphere">SportSphere</div>
+                <button type="button" class="close-btn" onclick="closeModal('sportsphere')" aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            </div>
+            <div class="modal-body">
+                <h2>Plateforme Centralisée de Données Sportives</h2>
+                <p>Contexte: Projet annuel réalisé en groupe de 3 personnes lors de ma 3e année de Bachelor à l'ESGI de Lille, dans le cadre d'un travail avec une soutenance orale devant un jury</p>
+                <p>But: Créer une plateforme qui centralise les différentes API d'open data liées au sport (des sports traditionnels jusqu'à des sports plus exotiques comme l'e-sport), afin que les utilisateurs puissent explorer et récupérer les données qui leur conviennent</p>
+                <p>Technologies utilisées: Python, FastAPI, Streamlit, Pandas, GitHub Actions</p>
+                <p>Source des données: API e-sport PandaScore, API Football etc ...</p>
+                <p>Stockage: Fichiers JSON classés par compétition, année ou encore type</p>
+                <p>Plateforme de collecte, d'exposition et de visualisation de données sportives, actuellement opérationnelle pour l'e-sport.</p>
+                <p><strong>Architecture du projet :</strong></p>
+                <p>• Récolte des données : scripts Python qui extraient, nettoient et classent les données par endpoint (pour l'e-sport les ligues, séries, tournois, matchs)</p>
+                <p>• Automatisation : un workflow GitHub Actions relance la collecte toutes les 30 minutes et met à jour les données du dépôt</p>
+                <p>• API (back-end) : service FastAPI avec des routes modulaires par thématique</p>
+                <p>• Interface (front-end) : application Streamlit </p>
+                <p><strong>Fonctionnalités principales :</strong></p>
+                <p>• Consulter les ligues, séries, tournois et matchs e-sport</p>
+                <p>• Filtrer par jeu vidéo (Counter-Strike, League of Legends, Valorant, Dota 2, Rainbow Six Siege, Call of Duty…)</p>
+                <p>• Rechercher par date, par période ou en temps réel (matchs passés, en cours, à venir ou annulés)</p>
+                <p>• Visualiser les résultats sous forme de tableaux interactifs</p>
+                <p>• Exporter les données en JSON</p>
+                <a href="https://github.com/Ayyoub-ch/Projet-Annuel-ESGI3" target="_blank" class="github-btn">Voir le projet sur GitHub</a>
+                <a href="https://sportsphere--e-sport--su5tg7bewzslvsuaku85vv.streamlit.app/" target="_blank" class="github-btn">Voir la plateforme</a>
             </div>
         </div>
     </div>
